@@ -1,0 +1,36 @@
+# 构建产物
+build/
+out/
+bin/
+cmake-build-*/
+*.exe
+*.dll
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# C++ 示例 / 客户端编译产物
+cpp-client/build/
+
+# Java 构建产物
+target/
+*.class
+*.jar
+
+# 服务端运行时数据（本地持久化，不入库）
+data/
+**/data/
+
+# IDE / 编辑器本地文件
+.idea/
+.vs/
+*.suo
+*.user
+.vscode/*
+!.vscode/tasks.json
+
+# 系统文件
+Thumbs.db
+desktop.ini
