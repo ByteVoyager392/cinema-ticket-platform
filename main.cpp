@@ -53,7 +53,35 @@ int main(){
 
     std::cout << "Socket binding successful!" << std::endl;
 
-    //关闭Socket
+    //开始监听
+    if (listen(serverSocket, SOMAXCONN)==SOCKET_ERROR){
+        std::cout << "Listen failed" << WSAGetLastError() << std::endl;
+        closesocket(serverSocket);
+        WSACleanup();
+        return 1;
+    }
+    std::cout << "Listening on port 8080..." << std::endl;
+    
+    // 接受客户端连接
+    SOCKET clientSocket = accept(serverSocket, nullptr, nullptr);
+    if (clientSocket == INVALID_SOCKET) {
+        std::cout << "Accept failed: " << WSAGetLastError() << std::endl;
+        closesocket(serverSocket);
+        WSACleanup();
+        return 1;
+    }
+    std::cout << "Client connected!" << std::endl;
+
+    // 接收浏览器请求
+    char buffer[4096] = {};
+    int bytes = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);
+    if (bytes > 0) {
+        std::cout << "Received:\n" << buffer << std::endl;
+    }
+
+
+    // 关闭客户端和服务端Socket
+    closesocket(clientSocket);
     closesocket(serverSocket);
 
     //清理Winsock资源
